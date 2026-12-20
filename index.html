@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yuvana — Your move, mapped out.</title>
+<meta name="description" content="See how Yuvana turns phone scans into a furniture inventory, a new room layout and a shared plan for the moving crew. Explore the interactive prototype.">
+<meta name="theme-color" content="#fcfbf8"><meta property="og:title" content="Yuvana — Your move, mapped out."><meta property="og:description" content="From the first scan to the last box. Explore the moving planner for households and crews.">
+<meta property="og:image" content="https://aykutaltuntop.com/yuvana/room.webp"><meta property="og:type" content="website"><meta property="og:url" content="https://aykutaltuntop.com/yuvana/">
+<link rel="icon" href="mark.svg"><link rel="preload" as="image" href="room.webp" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="sans-latin.woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap head">
+<a class="brand" href="#home" aria-label="Yuvana"><img src="mark.svg" alt="" width="40" height="40">yuvana</a>
+<nav id="links"><a href="#how" data-tr="Nasıl çalışır">How it works</a><a href="#technology" data-tr="Teknoloji">Technology</a><a href="#movers" data-tr="Nakliyeciler">For movers</a><a href="#contact" data-tr="İletişim">Contact</a></nav>
+<div class="top-actions"><button id="lang" aria-label="Türkçe" title="Türkçe"><span data-icon="globe"></span><span id="langLabel">TR</span></button>
+<a class="btn dark" href="demo/" data-tr="Uygulamayı aç">Full demo · TR</a>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links" data-icon="menu"></button></div>
+</div></header>
+<main id="home">
+<section class="wrap hero">
+<div class="pitch">
+<div class="over"><span data-icon="scan"></span><span data-tr="Yapay zekâ ile taşınma planı">AI-powered move planning</span></div>
+<h1><span data-tr="Yeni evin,">Your move,</span><br><em data-tr="ilk günden hazır.">mapped out.</em></h1>
+<p data-tr="Eşyalarını telefonunla tara, yeni evini 3B planla ve nakliye tekliflerini karşılaştır. Ekibin neyi nereye yerleştireceğini bilsin.">Scan furniture with your phone, plan your new home in 3D and compare mover quotes. Your crew gets a room-by-room guide for moving day.</p>
+<div class="actions"><button class="btn orange" data-demo="0"><span data-icon="play"></span><span data-tr="Demoyu keşfet">Explore the demo</span></button><a class="ln" href="#how" data-tr="Nasıl çalışır?">See how it works</a></div>
+</div>
+<div class="model"><div class="room">
+<img class="heroimage" src="room.webp" alt="Sunlit living room with an olive sofa, orange armchair and moving boxes" data-alt="Yeşil kanepe, turuncu berjer ve taşınma kolileriyle örnek salon" width="1402" height="1122" fetchpriority="high">
+<div id="pins"></div></div>
+<div class="legend"><span data-icon="touch"></span><span data-tr="Örnek ölçüleri görmek için eşyalara dokun">Tap an item to see sample measurements</span></div>
+</div>
+</section>
+<section class="strip"><div class="wrap runway">
+<div><span data-icon="scan"></span><span data-tr="Telefonla tara">Phone scan</span></div><i></i>
+<div><span data-icon="cube"></span><span data-tr="3B envanter">3D inventory</span></div><i></i>
+<div><span data-icon="layout"></span><span data-tr="Oda planı">Room layout</span></div><i></i>
+<div><span data-icon="truck"></span><span data-tr="Yükleme sırası">Truck loading</span></div><i></i>
+<div><span data-icon="home"></span><span data-tr="Yerine teslim">Final placement</span></div>
+</div></section>
+<section class="wrap block" id="how">
+<div class="title reveal"><div class="over" data-tr="Nasıl çalışır">How it works</div><h2><span data-tr="İlk taramadan">From first scan</span> <em data-tr="son koliye.">to last box.</em></h2></div>
+<div class="split reveal"><div class="photos">
+<img loading="lazy" src="scan.webp" alt="Phone camera framing an armchair" data-alt="Telefon kamerasıyla berjer tarama" width="1448" height="1086"><div class="scanner"></div>
+</div>
+<div class="story"><h3 data-tr="O koltuk kapıdan geçer mi?">Will that chair fit through the door?</h3>
+<p data-tr="Kamerayla tahmin edilen ölçüleri kontrol et. Geçiş payı azsa ekip gelmeden önce hangi eşyaları elle ölçmen gerektiğini gör.">A phone scan gives you a starting estimate. When a doorway looks tight, Yuvana flags the item for a manual check before the truck arrives.</p>
+<div class="check"><label for="door" data-tr="Kapı açıklığı">Door opening</label><output for="door" id="cm"></output></div>
+<input type="range" min="60" max="110" value="72" step="1" id="door"><div id="warning" aria-live="polite"></div>
+<p class="fine" data-tr="Örnekte berjerin gerçek eni 75 cm. Dönüşler, ambalaj ve merdivenler ayrıca kontrol edilmeli.">The chair measures 75 cm across. Turns, wrapping and stairs still need a separate check.</p>
+</div></div>
+<div class="split reverse reveal"><div class="preview"><div id="roomPlan"></div><div class="switch" id="roomTabs"><button data-layout="0" data-tr="Sohbet">Conversation</button><button data-layout="1" data-tr="Açık alan">Open space</button></div></div>
+<div class="story"><h3 data-tr="Kanepeyi önce ekranda taşı.">Move the sofa before you lift it.</h3><p data-tr="Eşyalarını iki farklı düzende dene. Tercihini kaydettiğinde nakliyeci hangi eşyanın hangi odaya gideceğini ve yerini görebilir.">Try two arrangements with the same furniture. Pick a layout and the crew gets a placement guide for each piece, right down to the wall it goes against.</p>
+<button class="btn dark" data-demo="1"><span data-icon="layout"></span><span data-tr="Odayı planla">Plan the room</span></button></div></div>
+</section>
+<section id="technology"><div class="wrap block">
+<div class="title reveal"><div class="over" data-tr="Prototip sonuçları">Prototype results</div><h2><span data-tr="Üç eşya.">Three objects.</span> <em data-tr="Dokuz ölçü.">Nine measurements.</em></h2></div>
+<div class="lab reveal">
+<div class="view"><div id="viewport"></div><div class="viewbar"><button id="wire" aria-pressed="false"><span data-icon="cube"></span><span data-tr="Tel kafes">Wireframe</span></button><button id="resetView" data-icon="rotate" aria-label="Reset camera"></button></div><div class="legend" id="rotate"><span data-icon="touch"></span><span data-tr="Döndürmek için sürükle">Drag to rotate</span></div></div>
+<div class="stats"><div id="samples" class="switch"></div><div id="results" aria-live="polite"></div>
+<p class="fine" data-tr="Galaxy A35 ile çekilen üç geliştirme kaydında, dokuz eksende ortalama mutlak hata 2,5 cm. Bu örnekler yeni evlerdeki doğruluğu göstermez.">Across nine dimensions in three Galaxy A35 development recordings, the mean absolute error was 2.5 cm. Performance in new homes is still unverified.</p></div>
+</div></div></section>
+<section class="wrap block" id="movers"><div class="split reveal">
+<div class="photos"><img loading="lazy" src="move.webp" alt="Two movers carrying an orange chair at the back of a truck" data-alt="Nakliye ekibi ve turuncu berjer" width="1536" height="1024"></div>
+<div class="story"><div class="over" data-tr="Nakliyeciler için">For movers</div><h2><span data-tr="Önce inecekler,">First off,</span> <em data-tr="son yüklenir.">last on.</em></h2>
+<p data-tr="Müşterinin onayladığı planı ekip için yükleme ve indirme sırasına dönüştür. Örnek taşınmada konumu, erişim kısıtlarını ve son değişiklikleri tek yerde takip et.">Turn the approved layout into a loading order. Switch to the crew view to see what comes off the truck first, check access notes and mark each piece in place.</p>
+<button class="btn dark" data-demo="2"><span data-icon="truck"></span><span data-tr="Ekip ekranını dene">Try the crew view</span></button></div></div>
+<div class="truck-display reveal">
+<div class="truck-story"><div class="over" data-tr="3B yükleme simülasyonu">3D loading simulation</div>
+<h3 data-tr="42 eşya, tek araç.">42 items, one truck.</h3>
+<p data-tr="Kadıköy’den Ataşehir’e örnek bir taşınmayı izle. Renkler hedef odaları gösteriyor. Sırayı oynat, aracı döndür veya yüklemenin herhangi bir adımına git.">Follow a sample move from Kadıköy to Ataşehir. Each color represents a destination room. Play the sequence, rotate the truck or scrub to any step.</p>
+<a class="ln" href="demo/#n-yukleme" data-tr="Tam yükleme planını aç">Full loading plan · Turkish</a></div>
+<iframe id="truck" title="3D truck simulation" loading="lazy" src="demo/?view=truck&amp;lang=en"></iframe></div>
+</section>
+<section id="contact"><div class="wrap block reveal"><div class="over" data-tr="İstanbul, Türkiye">Istanbul, Türkiye</div><h2><span data-tr="Birlikte">Let’s plan</span> <em data-tr="taşınalım.">a move.</em></h2><p data-tr="Nakliye firması mısın, yatırımcı mısın ya da prototipi yakından görmek mi istiyorsun? Ekiple iletişime geç.">Interested in a pilot, an investor walkthrough or the technology behind Yuvana? Talk to the founding team.</p><div class="actions"><a class="btn orange" href="mailto:yaltuntop20@ku.edu.tr?subject=Yuvana"><span data-icon="mail"></span><span data-tr="İletişime geç">Get in touch</span></a><button class="copy" id="copy">yaltuntop20@ku.edu.tr <span data-icon="copy"></span></button></div><div role="status" id="copied"></div></div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#home"><img src="mark.svg" width="34" height="34" alt="">yuvana</a><span data-tr="İnteraktif prototip · İstanbul">Interactive prototype · Istanbul</span><a href="#home" data-tr="Başa dön">Back to top</a></div></footer>
+<dialog id="demo" aria-labelledby="demoTitle"><div class="modal-head"><div class="brand"><img src="mark.svg" width="31" height="31" alt="">yuvana</div><span data-tr="Örnek taşınma">Sample move</span><button id="close" aria-label="Close" data-icon="x"></button></div><div id="demoBody"></div></dialog>
+</body></html>
+
+
