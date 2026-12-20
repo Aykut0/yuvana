@@ -1,0 +1,32 @@
+name: Check Yuvana deployment
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify investor page and both demo entry points
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://yuvana.pages.dev
+          fetch() { curl -sSfL --retry 3 --max-time 20 "$1" -o "$2" -w '%{http_code} %{url_effective}\n'; }
+          fetch "$base/" home
+          grep -q 'About Yuvana' home
+          grep -q 'For movers' home
+          for lang in en tr; do
+            fetch "$base/demo/?lang=$lang" demo
+            grep -q 'yuTR' demo
+          done
+          asset=$(grep -oE 'assets/index-[a-zA-Z0-9_-]+\.js' demo | head -1)
+          test -n "$asset"
+          fetch "$base/demo/$asset" app
+          grep -q 'Customer' app
+          grep -q 'Müşteri' app
+          fetch "$base/room.webp" room
+          test "$(wc -c <room)" -gt 100000
+
